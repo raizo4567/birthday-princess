@@ -518,41 +518,75 @@ for (let i = 0; i < 8; i++) {
   sl.appendChild(s);
 }
 
-/* ── FLOATING HEARTS BG CANVAS ── */
+/* ── RAIN + HEARTS CANVAS ── */
 const bg = document.getElementById('bgCanvas');
 const bx = bg.getContext('2d');
-const SYMS = ['♥','✦','✧','♡','✿','✸'];
-const COLS = ['rgba(255,107,157,','rgba(255,31,110,','rgba(255,179,209,','rgba(201,29,110,','rgba(255,255,255,'];
-let pts = [];
 
 function resizeBg() { bg.width = window.innerWidth; bg.height = window.innerHeight; }
-resizeBg(); window.addEventListener('resize', resizeBg);
+resizeBg(); window.addEventListener('resize', () => { resizeBg(); initParticles(); });
 
-class P {
-  constructor(init) {
-    this.reset(init);
-  }
+const HEARTS = ['♥','♡','🌸','✿','✦'];
+const PINK   = ['rgba(255,107,157,','rgba(255,31,110,','rgba(255,179,209,','rgba(255,220,235,','rgba(201,29,110,'];
+
+/* ── rain drop (thin angled streak) ── */
+class RainDrop {
+  constructor(init) { this.reset(init); }
   reset(init) {
-    this.x = Math.random() * bg.width;
-    this.y = init ? Math.random() * bg.height : bg.height + 20;
-    this.sz = 7 + Math.random() * 13;
-    this.sp = .15 + Math.random() * .4;
-    this.al = .06 + Math.random() * .22;
-    this.sym = SYMS[Math.floor(Math.random() * SYMS.length)];
-    this.col = COLS[Math.floor(Math.random() * COLS.length)];
-    this.dr = (Math.random() - .5) * .3;
-    this.rot = Math.random() * Math.PI * 2;
-    this.rs = (Math.random() - .5) * .015;
+    this.x  = Math.random() * bg.width;
+    this.y  = init ? Math.random() * bg.height : -20;
+    this.len = 12 + Math.random() * 22;
+    this.sp  = 5 + Math.random() * 7;
+    this.ax  = 1.2 + Math.random() * .6;   // rightward angle
+    this.al  = .08 + Math.random() * .18;
+    this.col = Math.random() > .35
+      ? 'rgba(255,107,157,'
+      : 'rgba(255,255,255,';
   }
   tick() {
-    this.y -= this.sp; this.x += this.dr; this.rot += this.rs;
-    if (this.y < -30) this.reset(false);
+    this.y += this.sp;
+    this.x += this.ax;
+    if (this.y > bg.height + 30 || this.x > bg.width + 30) this.reset(false);
+  }
+  draw() {
+    bx.save();
+    bx.strokeStyle = this.col + this.al + ')';
+    bx.lineWidth = .9;
+    bx.lineCap = 'round';
+    bx.beginPath();
+    bx.moveTo(this.x, this.y);
+    bx.lineTo(this.x - this.ax * (this.len / this.sp),
+              this.y - this.len);
+    bx.stroke();
+    bx.restore();
+  }
+}
+
+/* ── heart / petal (slow drifting) ── */
+class HeartDrop {
+  constructor(init) { this.reset(init); }
+  reset(init) {
+    this.x   = Math.random() * bg.width;
+    this.y   = init ? Math.random() * bg.height : -20;
+    this.sz  = 8 + Math.random() * 14;
+    this.sp  = 1.2 + Math.random() * 2.2;
+    this.ax  = .4 + Math.random() * .8;
+    this.al  = .1 + Math.random() * .28;
+    this.sym = HEARTS[Math.floor(Math.random() * HEARTS.length)];
+    this.col = PINK[Math.floor(Math.random() * PINK.length)];
+    this.rot = Math.random() * Math.PI * 2;
+    this.rs  = (Math.random() - .5) * .025;
+  }
+  tick() {
+    this.y   += this.sp;
+    this.x   += this.ax;
+    this.rot += this.rs;
+    if (this.y > bg.height + 30 || this.x > bg.width + 30) this.reset(false);
   }
   draw() {
     bx.save();
     bx.translate(this.x, this.y);
     bx.rotate(this.rot);
-    bx.font = `${this.sz}px serif`;
+    bx.font      = `${this.sz}px serif`;
     bx.fillStyle = this.col + this.al + ')';
     bx.textAlign = 'center'; bx.textBaseline = 'middle';
     bx.fillText(this.sym, 0, 0);
@@ -560,10 +594,17 @@ class P {
   }
 }
 
-for (let i = 0; i < 55; i++) pts.push(new P(true));
+let rainDrops = [], heartDrops = [];
+function initParticles() {
+  rainDrops  = Array.from({length: 140}, (_, i) => new RainDrop(i < 100));
+  heartDrops = Array.from({length: 38},  (_, i) => new HeartDrop(i < 25));
+}
+initParticles();
+
 (function loop() {
   bx.clearRect(0, 0, bg.width, bg.height);
-  pts.forEach(p => { p.tick(); p.draw(); });
+  rainDrops.forEach(p  => { p.tick(); p.draw(); });
+  heartDrops.forEach(p => { p.tick(); p.draw(); });
   requestAnimationFrame(loop);
 })();
 
