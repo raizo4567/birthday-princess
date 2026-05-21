@@ -880,46 +880,77 @@ new IntersectionObserver(entries => {
 }, { threshold: .3 }).observe(document.getElementById('footer'));
 
 /* ═══════════════════════ FIREWORKS ═══════════════════════ */
-const fc = document.getElementById('fwCanvas');
-const fx = fc.getContext('2d');
-let fwPts = [];
-function resizeFw() { fc.width = fc.offsetWidth; fc.height = fc.offsetHeight; }
+const fc   = document.getElementById('fwCanvas');
+const fx   = fc.getContext('2d');
+const fEl  = document.getElementById('footer'); // use footer dims, not canvas dims
+let fwPts  = [], fwOn = false;
+
+function resizeFw() {
+  fc.width  = fEl.offsetWidth  || window.innerWidth;
+  fc.height = fEl.offsetHeight || 500;
+}
+
+const FW_COLS = ['#ff6b9d','#ff1f6e','#ffb3d1','#ffffff','#c91d6e','#ffd6e8','#ff8fab','#ffdd99'];
 
 class FP {
-  constructor(x,y) {
-    const a = Math.random()*Math.PI*2, sp = 2+Math.random()*5;
-    this.x=x; this.y=y;
-    this.vx=Math.cos(a)*sp; this.vy=Math.sin(a)*sp;
-    this.al=1; this.r=1+Math.random()*2.5;
-    this.col=['#ff6b9d','#ff1f6e','#ffb3d1','#fff','#c91d6e','#ffd6e8','#ff8fab'][Math.floor(Math.random()*7)];
-    this.dc=.007+Math.random()*.012;
+  constructor(x, y) {
+    const a  = Math.random() * Math.PI * 2;
+    const sp = 3 + Math.random() * 6;
+    this.x = x; this.y = y;
+    this.vx = Math.cos(a) * sp;
+    this.vy = Math.sin(a) * sp;
+    this.al = 1;
+    this.r  = 1.5 + Math.random() * 3;
+    this.col = FW_COLS[Math.floor(Math.random() * FW_COLS.length)];
+    this.dc = 0.010 + Math.random() * 0.013;
+    this.g  = 0.07;
   }
-  step() { this.x+=this.vx; this.y+=this.vy; this.vy+=.05; this.vx*=.98; this.al-=this.dc; }
+  step() {
+    this.x  += this.vx; this.y += this.vy;
+    this.vy += this.g;  this.vx *= 0.97;
+    this.al -= this.dc;
+  }
   draw() {
-    fx.save(); fx.globalAlpha=Math.max(0,this.al);
-    fx.beginPath(); fx.arc(this.x,this.y,this.r,0,Math.PI*2);
-    fx.fillStyle=this.col; fx.fill(); fx.restore();
+    fx.save();
+    fx.globalAlpha = Math.max(0, this.al);
+    fx.shadowColor = this.col;
+    fx.shadowBlur  = 8;
+    fx.beginPath();
+    fx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    fx.fillStyle = this.col;
+    fx.fill();
+    fx.restore();
   }
 }
 
 function burst() {
-  const x=fc.width*(.15+Math.random()*.7), y=fc.height*(.1+Math.random()*.5);
-  for(let i=0;i<70;i++) fwPts.push(new FP(x,y));
+  const x = fc.width  * (0.15 + Math.random() * 0.70);
+  const y = fc.height * (0.10 + Math.random() * 0.55);
+  for (let i = 0; i < 90; i++) fwPts.push(new FP(x, y));
 }
+
 function fwLoop() {
-  fx.fillStyle='rgba(6,0,14,.18)'; fx.fillRect(0,0,fc.width,fc.height);
-  fwPts=fwPts.filter(p=>p.al>0);
-  fwPts.forEach(p=>{p.step();p.draw();});
+  fx.fillStyle = 'rgba(6, 0, 14, 0.18)';
+  fx.fillRect(0, 0, fc.width, fc.height);
+  fwPts = fwPts.filter(p => p.al > 0);
+  fwPts.forEach(p => { p.step(); p.draw(); });
   requestAnimationFrame(fwLoop);
 }
-let fwOn=false;
-new IntersectionObserver(entries=>{
-  if(entries[0].isIntersecting && !fwOn){
-    fwOn=true; resizeFw(); fwLoop(); burst();
-    setInterval(burst,900);
+
+new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !fwOn) {
+    fwOn = true;
+    resizeFw();
+    fwLoop();
+    // fire three quick bursts on entry, then steady rhythm
+    burst();
+    setTimeout(burst, 300);
+    setTimeout(burst, 600);
+    setInterval(burst, 900);
   }
-},{threshold:.1}).observe(fc.parentElement);
-window.addEventListener('resize',resizeFw);
+}, { threshold: 0.1 }).observe(fEl);
+
+window.addEventListener('resize', () => { if (fwOn) resizeFw(); });
 </script>
 </body>
 </html>
