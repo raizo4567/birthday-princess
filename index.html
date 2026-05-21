@@ -2,81 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Happy Birthday, My Love 🌹</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Happy Birthday, My Love 🌸</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@600;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:       #05000b;
-      --dark:     #0e0018;
-      --card-bg:  #140020;
-      --pink:     #ff6b9d;
-      --hot:      #ff1f6e;
-      --soft:     #ffb3d1;
-      --pale:     #ffe0ee;
-      --white:    #fff5f8;
+      --bg:       #fff0f5;
+      --scene:    #fde8f0;
+      --card:     #fff8fb;
+      --pink:     #e91e8c;
+      --rose:     #ec407a;
+      --soft:     #f48fb1;
+      --pale:     #fce4ec;
+      --border:   #f8bbd0;
+      --text:     #4a1a3a;
+      --text2:    #8b3a62;
+      --text3:    #c06080;
+      --cream:    #fff8f0;
     }
 
     html, body {
-      height: 100%; overflow: hidden;
+      height: 100%; height: 100dvh;
+      overflow: hidden;
       background: var(--bg);
       font-family: 'Lora', serif;
-      color: var(--white);
-      cursor: none;
+      color: var(--text);
     }
 
-    /* ── cursor ── */
+    /* ── custom cursor (desktop only) ── */
     .cursor { position:fixed; z-index:9999; pointer-events:none; font-size:14px; transform:translate(-50%,-50%); }
     .trail  { position:fixed; z-index:9998; pointer-events:none; font-size:.85rem;
               transform:translate(-50%,-50%); animation:trailUp .85s forwards; }
     @keyframes trailUp {
       0%   { opacity:1; transform:translate(-50%,-50%) scale(1); }
-      100% { opacity:0; transform:translate(-50%,-180%) scale(.2); }
+      100% { opacity:0; transform:translate(-50%,-200%) scale(.2); }
     }
 
-    /* ── rain canvas (behind everything) ── */
+    /* ── rain canvas ── */
     #rainCanvas { position:fixed; inset:0; z-index:0; pointer-events:none; }
 
-    /* ── scene: dark table ── */
+    /* ── scene ── */
     .scene {
       position: fixed; inset: 0; z-index: 1;
       display: flex; align-items: center; justify-content: center;
       background:
-        radial-gradient(ellipse at 30% 40%, rgba(80,0,120,.25) 0%, transparent 60%),
-        radial-gradient(ellipse at 70% 60%, rgba(180,0,80,.15) 0%, transparent 60%),
-        var(--bg);
+        radial-gradient(ellipse at 20% 20%, rgba(252,200,220,.6) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(248,160,190,.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 60% 10%, rgba(255,230,240,.8) 0%, transparent 45%),
+        linear-gradient(160deg, #fde8f0 0%, #fff0f5 50%, #fde8f2 100%);
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
 
     /* ── card ── */
     .card {
       position: relative;
-      width: min(400px, 92vw);
-      height: min(660px, 92vh);
-      border-radius: 16px;
-      background: linear-gradient(155deg, #200030 0%, #110020 60%, #1a0028 100%);
-      border: 1px solid rgba(255,107,157,.18);
+      width: min(410px, 95vw);
+      height: min(650px, 93dvh);
+      border-radius: 20px;
+      background: linear-gradient(155deg, #ffffff 0%, #fff5f9 50%, #fff0f6 100%);
+      border: 1.5px solid var(--border);
       box-shadow:
-        0 0 0 1px rgba(255,107,157,.06),
-        0 40px 100px rgba(0,0,0,.9),
-        0 0 80px rgba(255,31,110,.08),
-        inset 0 1px 0 rgba(255,255,255,.06);
+        0 2px 0 rgba(255,255,255,.9) inset,
+        0 0 0 1px rgba(248,187,208,.3),
+        0 20px 60px rgba(233,30,140,.12),
+        0 8px 24px rgba(236,64,122,.1),
+        0 2px 8px rgba(0,0,0,.06);
       overflow: hidden;
       transition: transform .12s ease;
       will-change: transform;
     }
     /* inner border */
     .card::before {
-      content:''; position:absolute; inset:7px;
-      border:1px solid rgba(255,107,157,.1);
-      border-radius:10px; pointer-events:none; z-index:20;
+      content:''; position:absolute; inset:8px;
+      border: 1px solid rgba(244,143,177,.25);
+      border-radius: 13px; pointer-events:none; z-index:20;
     }
-    /* top pink line */
+    /* top ribbon */
     .card::after {
-      content:''; position:absolute; top:0; left:15%; right:15%; height:2px;
-      background:linear-gradient(90deg,transparent,var(--pink),transparent);
-      z-index:21;
+      content:''; position:absolute; top:0; left:12%; right:12%; height:3px;
+      background: linear-gradient(90deg, transparent, #f48fb1, #e91e8c, #f48fb1, transparent);
+      z-index:21; border-radius:0 0 4px 4px;
     }
 
     /* ── pages container ── */
@@ -86,37 +93,37 @@
     .page {
       position: absolute; inset: 0;
       display: flex; flex-direction: column;
-      transition: transform .55s cubic-bezier(.77,0,.18,1), opacity .55s ease;
+      transition: transform .55s cubic-bezier(.77,0,.18,1), opacity .45s ease;
       opacity: 0; pointer-events: none;
       transform: translateX(100%);
     }
-    .page.active   { opacity:1; pointer-events:auto; transform:translateX(0); }
+    .page.active    { opacity:1; pointer-events:auto; transform:translateX(0); }
     .page.exit-left  { opacity:0; transform:translateX(-100%); }
     .page.exit-right { opacity:0; transform:translateX(100%); }
 
-    /* ── PAGE 0: COVER ── */
+    /* ──────────── PAGE 0: COVER ──────────── */
     .page-cover {
       align-items: center; justify-content: center; text-align: center;
-      background: radial-gradient(ellipse at 50% 35%, #2e0050 0%, #120020 55%, #0a0015 100%);
-      padding: 2rem;
-      gap: 1rem;
+      padding: 2rem 1.8rem; gap: 1rem;
+      background: linear-gradient(160deg, #fff0f8 0%, #fce4ec 55%, #fff0f5 100%);
     }
-    .cover-aurora {
+    .cover-deco {
       position:absolute; inset:0; pointer-events:none; overflow:hidden;
     }
     .cover-orb {
-      position:absolute; border-radius:50%; filter:blur(60px); opacity:.3;
+      position:absolute; border-radius:50%; filter:blur(55px); opacity:.5;
     }
-    .orb1 { width:70%; height:50%; left:-10%; top:-10%; background:radial-gradient(circle,#5a0088,transparent 70%); animation:driftA 10s ease-in-out infinite alternate; }
-    .orb2 { width:60%; height:50%; right:-10%; bottom:-5%; background:radial-gradient(circle,#8a0050,transparent 70%); animation:driftB 8s ease-in-out infinite alternate; }
-    @keyframes driftA { to { transform:translate(8%,10%) scale(1.1); } }
-    @keyframes driftB { to { transform:translate(-8%,-8%) scale(1.15); } }
+    .orb1 { width:65%; height:55%; left:-10%; top:-15%; background:radial-gradient(circle,#f8bbd0,transparent 70%); animation:driftA 9s ease-in-out infinite alternate; }
+    .orb2 { width:55%; height:50%; right:-8%; bottom:-10%; background:radial-gradient(circle,#f48fb1,transparent 70%); animation:driftB 7s ease-in-out infinite alternate; }
+    .orb3 { width:40%; height:35%; left:30%; top:20%; background:radial-gradient(circle,rgba(255,200,220,.7),transparent 70%); animation:driftA 12s ease-in-out infinite alternate; }
+    @keyframes driftA { to { transform:translate(6%,8%) scale(1.08); } }
+    @keyframes driftB { to { transform:translate(-6%,-6%) scale(1.12); } }
 
     .cover-heart-wrap { position:relative; z-index:1; }
     .cover-heart {
-      width:110px;
-      filter:drop-shadow(0 0 28px rgba(255,31,110,.8)) drop-shadow(0 0 60px rgba(255,107,157,.3));
-      animation:heartbeat 1.7s ease-in-out infinite;
+      width: clamp(90px, 25vw, 115px);
+      filter: drop-shadow(0 4px 20px rgba(233,30,140,.35)) drop-shadow(0 0 40px rgba(244,143,177,.4));
+      animation: heartbeat 1.7s ease-in-out infinite;
     }
     @keyframes heartbeat {
       0%,100%{transform:scale(1)}
@@ -128,189 +135,221 @@
     .halo {
       position:absolute; top:50%; left:50%;
       transform:translate(-50%,-50%);
-      width:150px; height:150px; border-radius:50%;
-      background:radial-gradient(circle,rgba(255,31,110,.2),transparent 70%);
+      width:160px; height:160px; border-radius:50%;
+      background:radial-gradient(circle, rgba(244,143,177,.3), transparent 70%);
       animation:haloPulse 1.7s ease-in-out infinite;
     }
-    @keyframes haloPulse { 0%,100%{transform:translate(-50%,-50%)scale(1);opacity:.8} 50%{transform:translate(-50%,-50%)scale(1.5);opacity:.1} }
+    @keyframes haloPulse { 0%,100%{transform:translate(-50%,-50%)scale(1);opacity:.7} 50%{transform:translate(-50%,-50%)scale(1.5);opacity:.05} }
 
     .cover-eyebrow {
       position:relative; z-index:1;
-      font-family:'Cinzel',serif; font-size:.65rem; letter-spacing:.25em;
-      color:var(--soft); opacity:.7; text-transform:uppercase;
+      font-family:'Cinzel',serif; font-size: clamp(.55rem,.8vw + .4rem,.68rem);
+      letter-spacing:.22em; color:var(--text3); text-transform:uppercase;
     }
-    .cover-title {
-      position:relative; z-index:1; line-height:1.1;
-    }
+    .cover-title { position:relative; z-index:1; line-height:1.1; }
     .cover-title .ct1 {
-      display:block; font-family:'Dancing Script',cursive; font-size:2.4rem;
-      color:var(--white);
+      display:block; font-family:'Dancing Script',cursive;
+      font-size: clamp(2rem, 6vw + .5rem, 2.5rem);
+      color: var(--text);
     }
     .cover-title .ct2 {
       display:block; font-family:'Playfair Display',serif;
-      font-size:2.2rem; font-weight:700; font-style:italic;
-      background:linear-gradient(135deg,var(--soft),var(--pink),var(--hot));
+      font-size: clamp(1.9rem, 5.5vw + .4rem, 2.3rem);
+      font-weight:700; font-style:italic;
+      background: linear-gradient(135deg, #e91e8c, #ec407a, #f06292);
       background-size:200% auto;
       -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
       animation:shimmer 4s linear infinite;
-      filter:drop-shadow(0 0 16px rgba(255,31,110,.5));
+      filter: drop-shadow(0 2px 8px rgba(233,30,140,.2));
     }
     @keyframes shimmer { to { background-position:200% center; } }
     .cover-sub {
       position:relative; z-index:1;
-      font-style:italic; font-size:.85rem; color:rgba(255,245,248,.4);
+      font-style:italic; font-size: clamp(.78rem, 2vw + .3rem, .9rem);
+      color: var(--text3);
     }
     .cover-hint {
       position:relative; z-index:1;
       display:flex; align-items:center; gap:.5rem;
-      font-size:.7rem; color:rgba(255,107,157,.5); letter-spacing:.1em;
+      font-size: clamp(.65rem, 1.5vw + .3rem, .75rem);
+      color: rgba(233,30,140,.5); letter-spacing:.1em;
       animation:hintPulse 2s ease-in-out infinite;
     }
     @keyframes hintPulse { 0%,100%{opacity:.5} 50%{opacity:1} }
     .cover-hint span { font-size:1rem; }
 
-    /* ── PAGE 1–4: LETTER PAGES ── */
-    .page-letter { padding:0; }
+    /* ──────────── PAGE 1–4: LETTER ──────────── */
+    .page-letter {
+      background: linear-gradient(180deg, #fff8fb 0%, #ffffff 100%);
+    }
 
     .page-ribbon {
       flex-shrink:0;
-      padding:.7rem 1.4rem;
-      background:linear-gradient(135deg,rgba(255,31,110,.18),rgba(255,107,157,.08));
-      border-bottom:1px solid rgba(255,107,157,.12);
-      display:flex; align-items:center; gap:.6rem;
+      padding: .65rem 1.3rem;
+      background: linear-gradient(135deg, rgba(252,228,236,.8), rgba(248,187,208,.4));
+      border-bottom: 1.5px solid var(--border);
+      display:flex; align-items:center; gap:.5rem;
     }
-    .ribbon-line { flex:1; height:1px; background:linear-gradient(to right,rgba(255,107,157,.4),transparent); }
-    .ribbon-line.r { background:linear-gradient(to left,rgba(255,107,157,.4),transparent); }
+    .ribbon-line { flex:1; height:1px; background:linear-gradient(to right,rgba(244,143,177,.5),transparent); }
+    .ribbon-line.r { background:linear-gradient(to left,rgba(244,143,177,.5),transparent); }
     .ribbon-icon { font-size:.9rem; }
 
     .page-body {
-      flex:1; overflow-y:auto; padding:1.4rem 1.6rem 1rem;
-      scrollbar-width:thin; scrollbar-color:rgba(255,107,157,.2) transparent;
+      flex:1; overflow-y:auto;
+      padding: clamp(.9rem, 3vw, 1.4rem) clamp(1rem, 4vw, 1.6rem) 3.5rem;
+      scrollbar-width:thin; scrollbar-color:rgba(244,143,177,.3) transparent;
     }
     .page-body::-webkit-scrollbar { width:3px; }
-    .page-body::-webkit-scrollbar-thumb { background:rgba(255,107,157,.25); border-radius:2px; }
+    .page-body::-webkit-scrollbar-thumb { background:rgba(244,143,177,.3); border-radius:2px; }
 
-    .page-icon-wrap { text-align:center; margin-bottom:.8rem; position:relative; }
+    .page-icon-wrap { text-align:center; margin-bottom:.75rem; position:relative; }
     .page-icon {
-      font-size:2.4rem; display:inline-block;
-      filter:drop-shadow(0 0 16px rgba(255,107,157,.6));
+      font-size: clamp(2rem, 5vw, 2.4rem);
+      display:inline-block;
+      filter: drop-shadow(0 2px 12px rgba(233,30,140,.25));
       animation:iconBob 3s ease-in-out infinite;
     }
-    @keyframes iconBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+    @keyframes iconBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
     .page-icon-halo {
       position:absolute; top:50%; left:50%;
       transform:translate(-50%,-50%);
-      width:70px; height:70px; border-radius:50%;
-      background:radial-gradient(circle,rgba(255,107,157,.15),transparent 70%);
+      width:65px; height:65px; border-radius:50%;
+      background:radial-gradient(circle, rgba(244,143,177,.18), transparent 70%);
       pointer-events:none;
     }
 
     .page-label {
-      font-family:'Cinzel',serif; font-size:.6rem;
-      letter-spacing:.22em; text-transform:uppercase;
-      color:var(--pink); opacity:.7;
-      text-align:center; margin-bottom:.5rem;
+      font-family:'Cinzel',serif; font-size: clamp(.55rem,.6vw + .38rem,.62rem);
+      letter-spacing:.2em; text-transform:uppercase;
+      color:var(--rose); text-align:center; margin-bottom:.45rem;
     }
     .page-heading {
       font-family:'Playfair Display',serif;
-      font-size:clamp(1.1rem,3vw,1.45rem);
-      text-align:center; line-height:1.35; margin-bottom:1.1rem;
+      font-size: clamp(1rem, 2.5vw + .3rem, 1.35rem);
+      text-align:center; line-height:1.35; margin-bottom:.9rem; color:var(--text);
     }
     .page-heading em {
       font-style:italic;
-      background:linear-gradient(135deg,var(--pink),var(--hot));
+      background: linear-gradient(135deg, #e91e8c, #ec407a);
       -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
     }
     .letter-divider {
-      width:60px; height:1px; margin:0 auto .9rem;
-      background:linear-gradient(to right,transparent,var(--pink),transparent);
+      width:55px; height:1.5px; margin:0 auto .85rem;
+      background: linear-gradient(to right, transparent, #f48fb1, transparent);
     }
     .letter-body {
-      font-size:.875rem; line-height:1.95;
-      color:rgba(255,245,248,.8); text-align:justify;
+      font-size: clamp(.8rem, 1.8vw + .35rem, .9rem);
+      line-height:1.95; color:var(--text2); text-align:justify;
     }
     .letter-body::first-letter {
       float:left;
-      font-family:'Playfair Display',serif; font-size:3rem; font-weight:700;
-      line-height:.72; margin:.06em .1em -.04em 0;
-      background:linear-gradient(135deg,var(--pink),var(--hot));
+      font-family:'Playfair Display',serif;
+      font-size: clamp(2.4rem, 6vw, 3rem);
+      font-weight:700; line-height:.72;
+      margin:.06em .12em -.04em 0;
+      background: linear-gradient(135deg, #e91e8c, #ec407a);
       -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-      filter:drop-shadow(0 0 8px rgba(255,107,157,.5));
     }
-    .letter-body strong { color:var(--soft); font-weight:600; }
+    .letter-body strong { color:var(--pink); font-weight:600; }
     .letter-body .tag {
       display:inline-block;
-      background:rgba(255,107,157,.12); border:1px solid rgba(255,107,157,.2);
-      border-radius:5px; padding:.02rem .4rem;
-      font-family:monospace; font-size:.82em; color:var(--soft);
+      background:rgba(233,30,140,.08); border:1px solid rgba(233,30,140,.2);
+      border-radius:5px; padding:.02rem .38rem;
+      font-family:monospace; font-size:.82em; color:var(--rose);
     }
 
-    /* ── PAGE 5: CLOSING ── */
+    /* ──────────── PAGE 5: CLOSING ──────────── */
     .page-closing {
       align-items:center; justify-content:center; text-align:center;
-      padding:1.8rem 1.5rem; gap:1rem;
-      background:radial-gradient(ellipse at 50% 40%, #20003a 0%, #110018 60%, #080010 100%);
+      padding: clamp(1.2rem,3vw,1.8rem) 1.5rem;
+      gap:.9rem;
+      background: linear-gradient(160deg, #fff0f8 0%, #fce4ec 55%, #fff5f9 100%);
       position:relative;
     }
     #fwCanvas { position:absolute; inset:0; pointer-events:none; z-index:0; }
-    .closing-inner { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:.9rem; }
+    .closing-inner {
+      position:relative; z-index:1;
+      display:flex; flex-direction:column; align-items:center; gap:.85rem;
+    }
     .closing-title {
-      font-family:'Dancing Script',cursive; font-size:2rem;
-      background:linear-gradient(135deg,var(--soft),var(--pink),var(--hot));
+      font-family:'Dancing Script',cursive;
+      font-size: clamp(1.7rem, 5vw + .5rem, 2.1rem);
+      background: linear-gradient(135deg, #e91e8c, #ec407a, #f06292);
       background-size:200% auto;
       -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
       animation:shimmer 4s linear infinite;
-      filter:drop-shadow(0 0 14px rgba(255,107,157,.3));
+      filter: drop-shadow(0 2px 10px rgba(233,30,140,.15));
+      line-height:1.3;
     }
-    .closing-sub { font-style:italic; color:rgba(255,245,248,.35); font-size:.82rem; }
-    .closing-dec { font-size:1.5rem; letter-spacing:.6rem; }
+    .closing-sub { font-style:italic; color:var(--text3); font-size: clamp(.76rem,2vw + .2rem,.85rem); }
+    .closing-dec { font-size:1.4rem; letter-spacing:.55rem; }
     .typewriter-box {
-      font-family:'Dancing Script',cursive; font-size:1rem;
-      color:rgba(255,107,157,.7); line-height:1.9; white-space:pre-line;
-      min-height:80px;
+      font-family:'Dancing Script',cursive;
+      font-size: clamp(.9rem, 2.5vw + .3rem, 1.05rem);
+      color:var(--rose); line-height:1.85; white-space:pre-line;
+      min-height:75px;
+      background:rgba(252,228,236,.5); border:1px solid var(--border);
+      border-radius:10px; padding:.7rem 1rem;
     }
     #typeTarget::after { content:'|'; animation:blink .7s infinite; color:var(--pink); }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-    .closing-credit { font-size:.65rem; color:rgba(255,255,255,.12); }
+    .closing-credit { font-size:.63rem; color:rgba(74,26,58,.3); }
 
-    /* ── NAVIGATION ── */
+    /* ──────────── NAVIGATION ──────────── */
     .nav {
       position:absolute; bottom:0; left:0; right:0; z-index:22;
       display:flex; align-items:center; justify-content:space-between;
-      padding:.7rem 1rem;
-      background:linear-gradient(to top,rgba(10,0,20,.9),transparent);
+      padding: .65rem 1rem;
+      background: linear-gradient(to top, rgba(255,240,248,.95) 60%, transparent);
     }
     .nav-arrow {
-      width:34px; height:34px; border-radius:50%;
-      border:1px solid rgba(255,107,157,.25);
-      background:rgba(255,107,157,.08);
-      color:var(--pink); font-size:1rem;
+      min-width:40px; min-height:40px;
+      width:40px; height:40px; border-radius:50%;
+      border:1.5px solid rgba(233,30,140,.25);
+      background:rgba(255,255,255,.8);
+      color:var(--pink); font-size:1.1rem;
       cursor:pointer; display:flex; align-items:center; justify-content:center;
       transition:all .2s; user-select:none;
+      -webkit-tap-highlight-color:transparent;
+      box-shadow: 0 2px 8px rgba(233,30,140,.1);
     }
-    .nav-arrow:hover { background:rgba(255,107,157,.2); border-color:rgba(255,107,157,.5); transform:scale(1.1); }
-    .nav-arrow:disabled { opacity:.2; pointer-events:none; }
-    .nav-dots { display:flex; gap:.5rem; align-items:center; }
+    .nav-arrow:hover, .nav-arrow:active { background:rgba(252,228,236,.9); border-color:rgba(233,30,140,.45); transform:scale(1.08); }
+    .nav-arrow:disabled { opacity:.25; pointer-events:none; }
+    .nav-dots { display:flex; gap:.45rem; align-items:center; }
     .ndot {
-      width:6px; height:6px; border-radius:50%;
-      background:rgba(255,107,157,.2); border:1px solid rgba(255,107,157,.3);
+      width:7px; height:7px; border-radius:50%;
+      background:rgba(244,143,177,.25);
+      border:1.5px solid rgba(244,143,177,.4);
       cursor:pointer; transition:all .3s;
+      -webkit-tap-highlight-color:transparent;
     }
     .ndot.active {
       background:var(--pink); transform:scale(1.4);
-      box-shadow:0 0 8px rgba(255,107,157,.6);
+      box-shadow:0 0 7px rgba(233,30,140,.4);
+      border-color:var(--pink);
     }
 
-    /* ── CORNER ORNAMENTS ON CARD ── */
+    /* ──────────── CORNER ORNAMENTS ──────────── */
     .card-dec {
       position:absolute; z-index:19; font-size:1rem;
-      color:rgba(255,107,157,.15); pointer-events:none;
+      color:rgba(244,143,177,.35); pointer-events:none;
       font-family:'Playfair Display',serif;
     }
     .cd-tl { top:.9rem; left:.9rem; }
     .cd-tr { top:.9rem; right:.9rem; transform:scaleX(-1); }
-    .cd-bl { bottom:3.5rem; left:.9rem; transform:scaleY(-1); }
-    .cd-br { bottom:3.5rem; right:.9rem; transform:scale(-1,-1); }
+    .cd-bl { bottom:3.6rem; left:.9rem; transform:scaleY(-1); }
+    .cd-br { bottom:3.6rem; right:.9rem; transform:scale(-1,-1); }
+
+    /* ──────────── SMALL SCREEN TWEAKS ──────────── */
+    @media (max-height: 700px) {
+      .cover-heart { width: 80px; }
+      .halo { width:120px; height:120px; }
+      .page-body { padding-bottom:3rem; }
+    }
+    @media (max-width: 380px) {
+      .page-ribbon { padding: .55rem 1rem; }
+      .letter-body { line-height:1.85; }
+    }
   </style>
 </head>
 <body>
@@ -320,35 +359,34 @@
 
 <div class="scene" id="scene">
   <div class="card" id="card">
-    <!-- corner ornaments -->
     <span class="card-dec cd-tl">❧</span>
     <span class="card-dec cd-tr">❧</span>
     <span class="card-dec cd-bl">❧</span>
     <span class="card-dec cd-br">❧</span>
 
-    <!-- pages -->
     <div class="pages">
 
-      <!-- ── PAGE 0: COVER ── -->
+      <!-- PAGE 0: COVER -->
       <div class="page page-cover active" data-page="0">
-        <div class="cover-aurora">
+        <div class="cover-deco">
           <div class="cover-orb orb1"></div>
           <div class="cover-orb orb2"></div>
+          <div class="cover-orb orb3"></div>
         </div>
         <div class="cover-heart-wrap">
           <div class="halo"></div>
           <svg class="cover-heart" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <radialGradient id="hg" cx="50%" cy="40%" r="60%">
-                <stop offset="0%"   stop-color="#ff8fab"/>
-                <stop offset="45%"  stop-color="#ff1f6e"/>
-                <stop offset="100%" stop-color="#7a0040"/>
+                <stop offset="0%"   stop-color="#ffb3d1"/>
+                <stop offset="45%"  stop-color="#e91e8c"/>
+                <stop offset="100%" stop-color="#ad1457"/>
               </radialGradient>
-              <filter id="hglow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="hglow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
             </defs>
             <path filter="url(#hglow)" fill="url(#hg)"
               d="M50 82 C20 62 5 47 5 30 C5 16 16 6 28 6 C36 6 44 11 50 19 C56 11 64 6 72 6 C84 6 95 16 95 30 C95 47 80 62 50 82 Z"/>
-            <path fill="rgba(255,255,255,.2)" d="M32 16 C27 18 22 24 22 32 C22 34 23 34 24 33 C24 25 29 19 35 17 Z"/>
+            <path fill="rgba(255,255,255,.25)" d="M32 16 C27 18 22 24 22 32 C22 34 23 34 24 33 C24 25 29 19 35 17 Z"/>
           </svg>
         </div>
         <p class="cover-eyebrow">✦ &nbsp; a message from the heart &nbsp; ✦</p>
@@ -362,11 +400,11 @@
         </div>
       </div>
 
-      <!-- ── PAGE 1: BIRTHDAY ── -->
+      <!-- PAGE 1: BIRTHDAY -->
       <div class="page page-letter" data-page="1">
         <div class="page-ribbon">
           <div class="ribbon-line"></div>
-          <span class="ribbon-icon">🌹 &nbsp; ❤️ &nbsp; 🌹</span>
+          <span class="ribbon-icon">🌹 &nbsp; 🎀 &nbsp; 🌹</span>
           <div class="ribbon-line r"></div>
         </div>
         <div class="page-body">
@@ -390,7 +428,7 @@
         </div>
       </div>
 
-      <!-- ── PAGE 2: OUR STORY ── -->
+      <!-- PAGE 2: OUR STORY -->
       <div class="page page-letter" data-page="2">
         <div class="page-ribbon">
           <div class="ribbon-line"></div>
@@ -418,7 +456,7 @@
         </div>
       </div>
 
-      <!-- ── PAGE 3: TRAVEL ── -->
+      <!-- PAGE 3: TRAVEL -->
       <div class="page page-letter" data-page="3">
         <div class="page-ribbon">
           <div class="ribbon-line"></div>
@@ -445,7 +483,7 @@
         </div>
       </div>
 
-      <!-- ── PAGE 4: PROMISE ── -->
+      <!-- PAGE 4: PROMISE -->
       <div class="page page-letter" data-page="4">
         <div class="page-ribbon">
           <div class="ribbon-line"></div>
@@ -473,14 +511,14 @@
         </div>
       </div>
 
-      <!-- ── PAGE 5: CLOSING ── -->
+      <!-- PAGE 5: CLOSING -->
       <div class="page page-closing" data-page="5">
         <canvas id="fwCanvas"></canvas>
         <div class="closing-inner">
-          <div style="font-size:1.8rem;">🖤 🌸 🖤</div>
+          <div style="font-size:1.7rem; letter-spacing:.4rem;">🌸 💕 🌸</div>
           <div class="closing-title">Happy Birthday,<br/>My Love 🌹</div>
           <p class="closing-sub">Wishing you a year as beautiful as you are</p>
-          <div class="closing-dec">🌸 &nbsp; 💕 &nbsp; 🌸</div>
+          <div class="closing-dec">🌸 &nbsp; 💗 &nbsp; 🌸</div>
           <div class="typewriter-box"><span id="typeTarget"></span></div>
           <p class="closing-credit">Made with every bit of love I have 💕</p>
         </div>
@@ -499,9 +537,9 @@
 </div><!-- /scene -->
 
 <script>
-/* ══════════════════ CURSOR ══════════════════ */
+/* ══ CURSOR (desktop only) ══ */
 const cursor = document.getElementById('cursor');
-const TPOOL  = ['🌸','💗','✨','🌹','💕','🖤','❤️'];
+const TPOOL  = ['🌸','💗','✨','🌹','💕','🎀'];
 let lastT = 0;
 if (window.matchMedia('(pointer:fine)').matches) {
   document.body.style.cursor = 'none';
@@ -512,50 +550,50 @@ if (window.matchMedia('(pointer:fine)').matches) {
       lastT = now;
       const t = document.createElement('span'); t.className = 'trail';
       t.textContent = TPOOL[Math.floor(Math.random() * TPOOL.length)];
-      t.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;font-size:${.6+Math.random()*.5}rem`;
+      t.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;font-size:${.55+Math.random()*.5}rem`;
       document.body.appendChild(t); setTimeout(() => t.remove(), 900);
     }
   });
 } else { cursor.style.display = 'none'; }
 
-/* ══════════════════ CARD 3D TILT ══════════════════ */
+/* ══ CARD 3D TILT (desktop only) ══ */
 const card  = document.getElementById('card');
 const scene = document.getElementById('scene');
-scene.addEventListener('mousemove', e => {
-  const r  = card.getBoundingClientRect();
-  const cx = r.left + r.width  / 2;
-  const cy = r.top  + r.height / 2;
-  const dx = (e.clientX - cx) / (window.innerWidth  / 2);
-  const dy = (e.clientY - cy) / (window.innerHeight / 2);
-  card.style.transform = `perspective(1200px) rotateY(${dx*6}deg) rotateX(${-dy*6}deg)`;
-});
-scene.addEventListener('mouseleave', () => { card.style.transform = 'perspective(1200px) rotateY(0) rotateX(0)'; });
+if (window.matchMedia('(pointer:fine)').matches) {
+  scene.addEventListener('mousemove', e => {
+    const r  = card.getBoundingClientRect();
+    const dx = ((e.clientX - r.left - r.width  / 2) / (r.width  / 2));
+    const dy = ((e.clientY - r.top  - r.height / 2) / (r.height / 2));
+    card.style.transform = `perspective(1200px) rotateY(${dx*5}deg) rotateX(${-dy*5}deg)`;
+  });
+  scene.addEventListener('mouseleave', () => { card.style.transform = 'perspective(1200px) rotateY(0) rotateX(0)'; });
+}
 
-/* ══════════════════ RAIN CANVAS ══════════════════ */
+/* ══ RAIN CANVAS ══ */
 const rc = document.getElementById('rainCanvas');
 const rx = rc.getContext('2d');
 function resizeRain() { rc.width = window.innerWidth; rc.height = window.innerHeight; }
 resizeRain(); window.addEventListener('resize', resizeRain);
 
-const RCOLORS = ['rgba(255,107,157,','rgba(255,255,255,'];
-const HEARTS  = ['♥','♡','✿','✦'];
-const HCOLS   = ['rgba(255,107,157,','rgba(255,31,110,','rgba(255,179,209,','rgba(255,220,235,'];
+const RCOLORS = ['rgba(244,143,177,','rgba(252,228,236,','rgba(255,182,193,'];
+const HEARTS  = ['♥','♡','✿','✦','❀'];
+const HCOLS   = ['rgba(233,30,140,','rgba(244,143,177,','rgba(255,200,220,','rgba(248,187,208,'];
 
 class Rain {
   constructor(init) { this.reset(init); }
   reset(init) {
     this.x  = Math.random() * (rc.width + 200) - 100;
     this.y  = init ? Math.random() * rc.height : -15;
-    this.l  = 10 + Math.random() * 20;
-    this.sp = 5 + Math.random() * 6;
-    this.ax = 1 + Math.random() * .5;
-    this.al = .05 + Math.random() * .13;
-    this.col = RCOLORS[Math.random() > .45 ? 0 : 1];
+    this.l  = 10 + Math.random() * 18;
+    this.sp = 4 + Math.random() * 5;
+    this.ax = .8 + Math.random() * .5;
+    this.al = .04 + Math.random() * .1;
+    this.col = RCOLORS[Math.floor(Math.random() * RCOLORS.length)];
   }
   tick() { this.y += this.sp; this.x += this.ax; if (this.y > rc.height + 20) this.reset(false); }
   draw() {
     rx.save(); rx.strokeStyle = this.col + this.al + ')';
-    rx.lineWidth = .8; rx.lineCap = 'round';
+    rx.lineWidth = .9; rx.lineCap = 'round';
     rx.beginPath(); rx.moveTo(this.x, this.y);
     rx.lineTo(this.x - this.ax*(this.l/this.sp), this.y - this.l);
     rx.stroke(); rx.restore();
@@ -566,14 +604,14 @@ class Heart {
   reset(init) {
     this.x = Math.random() * (rc.width + 200) - 100;
     this.y = init ? Math.random() * rc.height : -15;
-    this.sz= 7 + Math.random() * 12;
-    this.sp= .8 + Math.random() * 1.8;
-    this.ax= .3 + Math.random() * .6;
-    this.al= .06 + Math.random() * .2;
+    this.sz= 7 + Math.random() * 11;
+    this.sp= .7 + Math.random() * 1.6;
+    this.ax= .25 + Math.random() * .55;
+    this.al= .07 + Math.random() * .22;
     this.sym = HEARTS[Math.floor(Math.random() * HEARTS.length)];
     this.col = HCOLS[Math.floor(Math.random() * HCOLS.length)];
     this.rot = Math.random() * Math.PI * 2;
-    this.rs  = (Math.random() - .5) * .02;
+    this.rs  = (Math.random() - .5) * .018;
   }
   tick() { this.y += this.sp; this.x += this.ax; this.rot += this.rs; if (this.y > rc.height + 20) this.reset(false); }
   draw() {
@@ -583,8 +621,8 @@ class Heart {
     rx.fillText(this.sym, 0, 0); rx.restore();
   }
 }
-const rains  = Array.from({length:130}, (_,i) => new Rain(i < 95));
-const hearts = Array.from({length:35},  (_,i) => new Heart(i < 22));
+const rains  = Array.from({length:110}, (_,i) => new Rain(i < 80));
+const hearts = Array.from({length:30},  (_,i) => new Heart(i < 20));
 (function rloop() {
   rx.clearRect(0, 0, rc.width, rc.height);
   rains.forEach(p => { p.tick(); p.draw(); });
@@ -592,7 +630,7 @@ const hearts = Array.from({length:35},  (_,i) => new Heart(i < 22));
   requestAnimationFrame(rloop);
 })();
 
-/* ══════════════════ PAGE NAVIGATION ══════════════════ */
+/* ══ PAGE NAVIGATION ══ */
 const pages    = Array.from(document.querySelectorAll('.page'));
 const TOTAL    = pages.length;
 const dotsWrap = document.getElementById('navDots');
@@ -600,60 +638,63 @@ const prevBtn  = document.getElementById('prevBtn');
 const nextBtn  = document.getElementById('nextBtn');
 let   cur      = 0;
 
-// build dots
 const dots = Array.from({length: TOTAL}, (_, i) => {
   const d = document.createElement('div'); d.className = 'ndot' + (i === 0 ? ' active' : '');
   d.addEventListener('click', () => goTo(i));
   dotsWrap.appendChild(d); return d;
 });
 
-function goTo(n, dir) {
+function goTo(n) {
   if (n < 0 || n >= TOTAL || n === cur) return;
   const goingRight = n > cur;
   pages[cur].classList.remove('active');
   pages[cur].classList.add(goingRight ? 'exit-left' : 'exit-right');
-  setTimeout(() => pages[cur >= 0 ? cur : 0].classList.remove('exit-left','exit-right'), 600);
+  const prev = cur;
+  setTimeout(() => pages[prev].classList.remove('exit-left','exit-right'), 600);
   cur = n;
   pages[cur].classList.add('active');
   dots.forEach((d,i) => d.classList.toggle('active', i === cur));
   prevBtn.disabled = cur === 0;
   nextBtn.disabled = cur === TOTAL - 1;
-  // trigger fireworks on closing page
   if (cur === TOTAL - 1) { startFireworks(); startTypewriter(); }
 }
 
 prevBtn.addEventListener('click', () => goTo(cur - 1));
 nextBtn.addEventListener('click', () => goTo(cur + 1));
-
-// click cover to open
 document.querySelector('.page-cover').addEventListener('click', () => goTo(1));
 
-// swipe support
-let tx = 0;
-card.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; }, {passive:true});
-card.addEventListener('touchend',   e => {
+/* swipe */
+let tx = 0, ty = 0;
+card.addEventListener('touchstart', e => {
+  tx = e.changedTouches[0].clientX;
+  ty = e.changedTouches[0].clientY;
+}, {passive:true});
+card.addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - tx;
-  if (Math.abs(dx) > 40) goTo(dx < 0 ? cur + 1 : cur - 1);
+  const dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 35) {
+    goTo(dx < 0 ? cur + 1 : cur - 1);
+  }
 }, {passive:true});
 
-// keyboard
+/* keyboard */
 document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(cur + 1);
   if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(cur - 1);
 });
 
-/* ══════════════════ CLICK SPARKLES ══════════════════ */
+/* click sparkles */
 document.addEventListener('click', e => {
-  const pool = ['✨','💗','🌸','❤️','🌹','💕'];
-  for (let i = 0; i < 7; i++) {
+  const pool = ['✨','💗','🌸','🌹','💕','🎀','💖'];
+  for (let i = 0; i < 6; i++) {
     const s = document.createElement('span'); s.className = 'trail';
     s.textContent = pool[Math.floor(Math.random() * pool.length)];
-    s.style.cssText = `left:${e.clientX+(Math.random()-.5)*70}px;top:${e.clientY+(Math.random()-.5)*70}px;font-size:${.8+Math.random()*.8}rem`;
+    s.style.cssText = `left:${e.clientX+(Math.random()-.5)*65}px;top:${e.clientY+(Math.random()-.5)*65}px;font-size:${.75+Math.random()*.75}rem`;
     document.body.appendChild(s); setTimeout(() => s.remove(), 900);
   }
 });
 
-/* ══════════════════ FIREWORKS ══════════════════ */
+/* ══ FIREWORKS ══ */
 const fc  = document.getElementById('fwCanvas');
 const fx  = fc.getContext('2d');
 let fwPts = [], fwOn = false;
@@ -661,32 +702,32 @@ let fwPts = [], fwOn = false;
 function resizeFw() {
   const p = fc.parentElement;
   fc.width  = p.offsetWidth  || 400;
-  fc.height = p.offsetHeight || 660;
+  fc.height = p.offsetHeight || 650;
 }
 
-const FWCOLS = ['#ff6b9d','#ff1f6e','#ffb3d1','#ffffff','#c91d6e','#ffd6e8','#ff8fab','#ffdd99'];
+const FWCOLS = ['#e91e8c','#ec407a','#f48fb1','#ffb3d1','#ad1457','#fce4ec','#f8bbd0','#ff80ab'];
 class FP {
   constructor(x,y) {
-    const a=Math.random()*Math.PI*2, sp=2.5+Math.random()*5.5;
+    const a=Math.random()*Math.PI*2, sp=2+Math.random()*5;
     this.x=x;this.y=y;this.vx=Math.cos(a)*sp;this.vy=Math.sin(a)*sp;
-    this.al=1;this.r=1.5+Math.random()*2.5;
+    this.al=1;this.r=1.5+Math.random()*2;
     this.col=FWCOLS[Math.floor(Math.random()*FWCOLS.length)];
     this.dc=.010+Math.random()*.013;
   }
-  step(){this.x+=this.vx;this.y+=this.vy;this.vy+=.06;this.vx*=.97;this.al-=this.dc;}
+  step(){this.x+=this.vx;this.y+=this.vy;this.vy+=.055;this.vx*=.97;this.al-=this.dc;}
   draw(){
     fx.save();fx.globalAlpha=Math.max(0,this.al);
-    fx.shadowColor=this.col;fx.shadowBlur=7;
+    fx.shadowColor=this.col;fx.shadowBlur=6;
     fx.beginPath();fx.arc(this.x,this.y,this.r,0,Math.PI*2);
     fx.fillStyle=this.col;fx.fill();fx.restore();
   }
 }
 function burst(){
-  const x=fc.width*(.15+Math.random()*.7), y=fc.height*(.1+Math.random()*.55);
-  for(let i=0;i<80;i++) fwPts.push(new FP(x,y));
+  const x=fc.width*(.15+Math.random()*.7), y=fc.height*(.08+Math.random()*.5);
+  for(let i=0;i<75;i++) fwPts.push(new FP(x,y));
 }
 function fwLoop(){
-  fx.fillStyle='rgba(8,0,18,.18)';fx.fillRect(0,0,fc.width,fc.height);
+  fx.fillStyle='rgba(255,240,248,.15)';fx.fillRect(0,0,fc.width,fc.height);
   fwPts=fwPts.filter(p=>p.al>0);fwPts.forEach(p=>{p.step();p.draw();});
   if(fwOn) requestAnimationFrame(fwLoop);
 }
@@ -698,7 +739,7 @@ function startFireworks(){
 }
 window.addEventListener('resize',()=>{if(fwOn)resizeFw();});
 
-/* ══════════════════ TYPEWRITER ══════════════════ */
+/* ══ TYPEWRITER ══ */
 const typeTarget = document.getElementById('typeTarget');
 let twDone = false;
 async function startTypewriter(){
@@ -706,8 +747,8 @@ async function startTypewriter(){
   const lines = ['"You are my favourite person,','my greatest adventure,','and my forever."'];
   await new Promise(r=>setTimeout(r,600));
   for(const line of lines){
-    for(const ch of line){ typeTarget.textContent+=ch; await new Promise(r=>setTimeout(r,50+Math.random()*35)); }
-    typeTarget.textContent+='\n'; await new Promise(r=>setTimeout(r,350));
+    for(const ch of line){ typeTarget.textContent+=ch; await new Promise(r=>setTimeout(r,48+Math.random()*32)); }
+    typeTarget.textContent+='\n'; await new Promise(r=>setTimeout(r,320));
   }
 }
 </script>
